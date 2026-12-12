@@ -65,3 +65,9 @@ CI (`.github/workflows/ci.yml`) runs all of the above, including PostgreSQL.
 * Auth is single-tenant email/password with JWT in `localStorage` (simple, XSS-sensitive). For production put it behind HTTPS, consider httpOnly cookies, and replace the in-memory rate limiter / thread-pool jobs with Redis + a worker when scaling beyond one node.
 
 See `docs/ARCHITECTURE.md` and `docs/CASE_STUDY.md`. Data provenance: `data_sources.md`, `data/real/PROVENANCE.json`. Decision support only, not financial advice.
+
+## Lumina frontend (Neo-Brutalist UI)
+`frontend/src` is a React + TypeScript + Tailwind app (Archivo + JetBrains Mono, #FF4D00 on black, marquees, hard shadows).
+Pages: sign-in, plans dashboard, plan editor + results, what-if, risk lab (red team / optimiser / pilot / Sobol jobs), analogs,
+AI analyst, market portfolio, real-data evidence, PDF report. Run `make install && make build && make api`, open http://localhost:8000.
+Verified: `pytest` (71 passed), `npm test`, `npm run build`, `python scripts/smoke_e2e.py` (all checks passed).
